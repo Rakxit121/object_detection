@@ -1,0 +1,51 @@
+# ─────────────────────────────────────────────────────────────
+# Object Detection System — Configuration
+# ─────────────────────────────────────────────────────────────
+# WHY a config file?
+# Hard-coding values in Python is a beginner mistake.
+# Config files let you change behaviour without touching code —
+# critical for teams, experiments, and deployment pipelines.
+
+model:
+  name: "yolov8n.pt"          # yolov8n (nano), yolov8s (small), yolov8m (medium)
+  # Nano = fastest, least accurate. Good for development.
+  # Small = balanced. Good for most real-world use.
+  # Medium = more accurate, slower. Good for higher-stakes detection.
+
+inference:
+  confidence_threshold: 0.5   # Discard detections below this confidence
+  iou_threshold: 0.45         # NMS IoU threshold (lower = more aggressive suppression)
+  input_size: 640             # Model input resolution (must be multiple of 32)
+  device: "auto"              # "auto" = GPU if available, else CPU
+                              # Options: "cpu", "cuda", "mps" (Apple Silicon)
+
+video:
+  source: 0                   # 0 = default webcam, 1 = second camera
+                              # Or: "path/to/video.mp4" for a file
+                              # Or: "rtsp://..." for network stream
+  width: 1280                 # Capture resolution width
+  height: 720                 # Capture resolution height
+  fps_cap: 30                 # Max FPS to target
+
+display:
+  show_fps: true              # Overlay FPS counter on frame
+  show_confidence: true       # Show score on each detection label
+  show_labels: true           # Show class name on each detection
+  font_scale: 0.6
+  box_thickness: 2
+  # BGR colour for bounding boxes (not RGB — OpenCV uses BGR)
+  box_colour: [0, 255, 0]     # Green
+  label_colour: [255, 255, 255]  # White text
+
+output:
+  save_video: false           # Set true to write output to disk
+  output_path: "outputs/result.mp4"
+  codec: "mp4v"               # Video codec for saved output
+
+# Class filtering — leave empty [] to detect all 80 COCO classes
+# Example: ["person", "car", "truck"] to detect only those
+filter_classes: []
+
+# COCO dataset has 80 classes. Common ones:
+# person, bicycle, car, motorcycle, bus, truck, traffic light,
+# stop sign, cat, dog, bird, bottle, chair, laptop, phone...

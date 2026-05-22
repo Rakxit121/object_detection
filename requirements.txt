@@ -1,0 +1,19 @@
+# Core ML
+ultralytics>=8.0.0        # YOLOv8 — includes PyTorch dependency
+torch>=2.0.0              # PyTorch for model inference
+torchvision>=0.15.0       # Needed by ultralytics
+
+# Computer Vision & Numerics
+opencv-python>=4.8.0      # Camera/video I/O, drawing, display
+numpy>=1.24.0             # Array operations (frames are numpy arrays)
+
+# Utilities
+PyYAML>=6.0               # Config file parsing
+Pillow>=10.0.0            # Image utilities (used internally by ultralytics)
+
+# Optional: for Streamlit dashboard (Step 8)
+# streamlit>=1.28.0
+
+# Optional: for REST API (Step 8)
+# fastapi>=0.104.0
+# uvicorn>=0.24.0
